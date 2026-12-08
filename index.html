@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>China Test Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively classroom game show, but clear and readable for 7th–10th graders
+   IDEA: a lacquered game box — cinnabar lid, jade tiles, gold seal stamps
+   PICTURE: the working game itself (Jeopardy board, cards, quiz) right under the title
+   COLOUR and TYPE: cinnabar red field, jade support, gold accent on white; Shippori Mincho titles, Inter body
+   LAYOUT: red header band with tab row; one wide stage per mode; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100f);--ink:light-dark(#1c1412,#f4ece8);--soft:light-dark(#6b5d58,#b9aaa4);
+--red:light-dark(#b3261e,#c7352b);--redd:light-dark(#7d1712,#5a120e);--jade:light-dark(#0f6b5c,#1f9a84);--jadel:light-dark(#e3f2ee,#173a33);
+--gold:#e2a72e;--card:light-dark(#f7f3f1,#221a18);--line:light-dark(#e6dcd8,#3a2e2b);--ok:light-dark(#0f6b5c,#3cc4a6);--bad:light-dark(#b3261e,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--jade);color:#fff;border-color:transparent;font-weight:600}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+header{background:var(--red);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0;position:relative;overflow:hidden}
+header .seal{position:absolute;right:max(5vw,16px);top:22px;width:74px;height:74px;border:3px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font:800 34px "Shippori Mincho B1",serif;transform:rotate(-6deg)}
+header h1{font-size:clamp(32px,5vw,50px);max-width:16ch}
+header p{margin:8px 0 18px;max-width:60ch;opacity:.92}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;opacity:.85}
+nav a.on{background:var(--bg);color:var(--red);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+section{display:none}section.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar h2{font-size:32px;margin-right:auto}
+.muted{color:var(--soft);font-size:14px}
+/* Jeopardy */
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.board .cat{background:var(--redd);color:#fff;border-radius:10px;padding:12px 8px;text-align:center;font-weight:700;font-size:15px;display:grid;place-items:center;min-height:72px}
+.board .tile{background:var(--jade);color:var(--gold);font:800 clamp(20px,3vw,34px) "Shippori Mincho B1",serif;border:0;min-height:clamp(60px,9vw,92px);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.board .tile.done{background:var(--card);color:transparent;box-shadow:none;cursor:default}
+.teams{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.team{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.tn{font:600 15px Inter,sans-serif;border:0;background:transparent;color:var(--soft);width:100%;padding:4px 2px;border-radius:6px}
+.tn:hover{background:var(--bg)}.tn:focus{outline:2px solid var(--gold);color:var(--ink)}
+.team .sc{display:block;font:800 34px/1.1 "Shippori Mincho B1",serif}.sc.neg{color:var(--bad)}
+.adj{display:flex;gap:6px;margin-top:6px}.adj button{min-height:38px;padding:4px 10px;font-size:14px;flex:1}
+button:disabled{opacity:.45;cursor:default}
+.dteams{display:grid;gap:8px;margin:4px 0 18px;text-align:left}
+.dt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px}
+.dt .dn{flex:1 1 120px;font-weight:600}.dt .ds{font-weight:800;color:var(--gold);min-width:5ch;text-align:right}
+.dt .dw{color:#ffd0cb;font-weight:700;padding:0 10px}
+.dlg [data-ok]{color:#0f6b5c;font-weight:700}.dlg [data-no]{color:#b3261e;font-weight:700}
+.dlg{position:fixed;inset:0;background:rgba(20,10,8,.72);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}
+.dlg .box{background:var(--jade);color:#fff;border-radius:18px;max-width:760px;width:100%;max-height:94vh;overflow:auto;padding:clamp(22px,4vw,44px);text-align:center;border:4px solid var(--gold)}
+.dlg .clue{font:700 clamp(22px,3.4vw,34px)/1.25 "Shippori Mincho B1",serif;margin:12px 0 18px}
+.dlg .ans{font-size:22px;font-weight:700;color:var(--gold);min-height:34px;margin-bottom:16px}
+.dlg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dlg button{background:#fff;color:#123;border:0}
+/* Flashcards */
+.flash{perspective:1200px;max-width:640px;margin:0 auto}
+.fc{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;padding:28px;text-align:center}
+.fc .f{background:var(--red);color:#fff;font:800 clamp(28px,5vw,44px)/1.1 "Shippori Mincho B1",serif}
+.fc .b{background:var(--jadel);color:var(--ink);transform:rotateY(180deg);font-size:19px;border:2px solid var(--jade)}
+.fc small{display:block;font:500 13px Inter,sans-serif;opacity:.8;margin-top:10px}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.prog{height:8px;background:var(--card);border-radius:8px;overflow:hidden;margin:12px 0}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+/* Quiz */
+.q{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.q h3{font-size:clamp(22px,3vw,28px);margin:6px 0 16px;line-height:1.2}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg);font-size:17px}
+.opt.right{background:var(--jade);color:#fff;border-color:var(--jade)}.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.why{margin-top:12px;padding:12px 14px;border-left:4px solid var(--gold);background:var(--bg);border-radius:6px}
+/* Match */
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.mgrid button{text-align:left;width:100%;margin-bottom:8px;font-size:15px}
+.mgrid .term{font-weight:700;background:var(--jadel);border-color:var(--jade)}
+.mgrid .sel{outline:3px solid var(--gold)}.mgrid .gone{visibility:hidden}.mgrid .shake{background:var(--bad);color:#fff}
+/* Cycle */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;border:2px dashed var(--line);border-radius:14px;margin-bottom:16px}
+.pool button{font-size:15px}.pool .sel{outline:3px solid var(--gold);background:var(--jadel)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bin{border-radius:14px;padding:14px;border:2px solid var(--line);background:var(--card);min-height:200px;text-align:left;display:block;width:100%;cursor:pointer}
+.bin h3{font-size:22px;margin-bottom:8px}.bin p{margin:4px 0;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--bg)}
+.bin p.ok{border-left:4px solid var(--ok)}.bin p.no{border-left:4px solid var(--bad);text-decoration:line-through}
+.bin.n{border-color:var(--jade)}.bin.a{border-color:var(--red)}.bin.p{border-color:var(--gold)}
+/* Guide */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.unit{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.unit h3{background:var(--jade);color:#fff;padding:14px 18px;font-size:22px}
+.unit dl{margin:0;padding:8px 18px 16px}.unit dt{font-weight:700;margin-top:10px;color:var(--red)}.unit dd{margin:2px 0 0}
+.tips{background:var(--jadel);border-radius:16px;padding:18px 22px;margin-bottom:22px}.tips h3{font-size:24px;margin-bottom:6px}
+.tips li{margin:4px 0}
+.big{font:800 clamp(36px,6vw,56px) "Shippori Mincho B1",serif;color:var(--jade)}
+@media(max-width:600px){.board{gap:4px}.board .cat{font-size:11px;padding:6px 3px;min-height:56px}.board .tile{font-size:17px;padding:0}.bins{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr 1.4fr}.mgrid button{font-size:13px;padding:8px}header .seal{display:none}.fc{height:340px}}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+</style></head><body>
+<header><div class="seal" aria-hidden="true">中</div>
+<h1>China Test Review</h1>
+<p>Geography &amp; Heritage of China (Ch. 15) and China Today (Ch. 16). Pick a game below — every mode covers the same material as the test.</p>
+<nav class="scroll" id="nav"><a href="#jeopardy">Jeopardy</a><a href="#quiz">Practice quiz</a><a href="#cards">Flashcards</a><a href="#match">Match-up</a><a href="#cycle">Dynastic cycle</a><a href="#guide">Study guide</a></nav>
+</header>
+<main>
+<section id="s-jeopardy"><div class="bar"><h2>Class Jeopardy</h2><label class="muted" for="nt">Teams</label><select id="nt"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select><button id="jundo">Undo</button><button id="jreset">New game</button></div>
+<div class="teams" id="teams"></div><div class="board" id="board"></div>
+<p class="muted">Click a value to open the clue. Mark each team ✓ or ✗ as they answer — a wrong answer takes points away and lets another team try. Click a team name to rename it; use −100 / +100 to fix a score, or Undo to take back the last change. The game is saved if the page is refreshed.</p></section>
+
+<section id="s-quiz"><div class="bar"><h2>Practice quiz</h2><select id="qunit" aria-label="Unit"></select><button id="qstart" class="pri">Start / restart</button></div><div id="qbox"></div></section>
+
+<section id="s-cards"><div class="bar"><h2>Flashcards</h2><select id="funit" aria-label="Unit"></select><select id="fside" aria-label="Show first"><option value="t">Term first</option><option value="d">Definition first</option></select><button id="fshuf">Shuffle</button></div>
+<div class="flash"><div class="muted" id="fcount"></div><div class="prog"><i id="fbar"></i></div><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="f" id="ff"></div><div class="b" id="fb"></div></div>
+<div class="ctr"><button id="fprev">← Back</button><button id="fflip" class="pri">Flip (space)</button><button id="fagain">Still learning</button><button id="fgot">Got it ✓</button></div>
+<p class="muted" style="text-align:center">“Still learning” cards come back at the end of the deck.</p></div></section>
+
+<section id="s-match"><div class="bar"><h2>Match-up</h2><select id="munit" aria-label="Unit"></select><button id="mnew" class="pri">New round</button><span class="muted" id="mstat"></span></div>
+<p class="muted">Tap a term, then tap its meaning. Clear the board as fast as you can.</p><div class="mgrid" id="mgrid"></div></section>
+
+<section id="s-cycle"><div class="bar"><h2>Sort the dynastic cycle</h2><button id="creset">Reset</button><span class="muted" id="cstat"></span></div>
+<p>Tap a card, then tap the box where it belongs. This is the same chart that appears on the test — know what a <b>new</b> dynasty does, what an <b>aging</b> dynasty does, and the <b>problems</b> that make people believe the Mandate of Heaven has been lost.</p>
+<div class="pool" id="pool"></div><div class="bins" id="bins"></div>
+<p class="muted">The cycle: New dynasty claims the Mandate → after several generations it becomes an aging dynasty → problems appear → the aging dynasty loses the Mandate → a new dynasty claims it. This explains the rise and fall of China's ruling families.</p></section>
+
+<section id="s-guide"><div class="bar"><h2>Study guide</h2></div>
+<div class="tips"><h3>Test-day tips</h3><ul>
+<li><b>Opium War + Boxer Rebellion</b> → both about getting rid of <b>foreign domination</b>.</li>
+<li><b>Sun Yat-sen</b> wanted to end foreign control and create representative government — he did <b>not</b> push communism.</li>
+<li><b>Long March, Little Red Book, Great Leap Forward, Cultural Revolution</b> → all <b>Mao Zedong</b>.</li>
+<li><b>Shang</b> = first dynasty. <b>Qin</b> = first emperor (Shi Huangdi). <b>Qing</b> = last dynasty (Ci Xi). Don't mix up Qin and Qing!</li>
+<li>Confucianism, Daoism and Buddhism all aim for <b>peace and harmony</b>.</li>
+<li>Read the chart question carefully: new dynasties <b>help the people</b>; aging dynasties <b>neglect</b> them.</li></ul></div>
+<div class="units" id="units"></div></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div id="dcat" class="muted" style="color:#fff;opacity:.8"></div><div class="clue" id="dclue"></div><div class="ans" id="dans"></div><div class="row" style="margin-bottom:14px"><button id="dshow">Show answer</button></div><div class="dteams" id="dteams"></div><div class="row"><button id="dnone">Nobody got it — close</button><button id="dback">Put tile back</button></div></div></div>
+
+<script>
+{
+const UNITS=["Land & People","Ideas & Beliefs","Dynasties & Rulers","Foreigners & Revolution","Modern China"];
+const T=[
+[0,"Loess","Fine yellow-brown soil blown by winds across the North China Plain and into the Yellow River."],
+[0,"Yellow River (Huang He)","River of North China; its floods earned it the nickname “China's Sorrow.” Colored by loess."],
+[0,"Yangtze River","China's longest river; flows across South China."],
+[0,"Heartland","North China and South China together — the eastern region where most people live."],
+[0,"Eastern China","Where most Chinese live, because its plains and rivers make it the best land for farming."],
+[0,"Beijing","The capital of China."],
+[0,"Himalayas","The world's tallest mountains; they border Tibet and form a natural barrier."],
+[0,"Mongolia","Region north of China where the Gobi Desert is located."],
+[0,"Hong Kong","City the British controlled from the Opium War era until returning it to China in 1997."],
+[0,"Mandarin","The official language of China."],
+[0,"Ideographs","Chinese characters that stand for ideas or abstract concepts, like happiness or peace."],
+[1,"Confucius","Philosopher who taught that society stays orderly when people respect their proper relationships."],
+[1,"Five Relationships","Ruler–subject, father–son, husband–wife, older–younger brother, friend–friend."],
+[1,"Filial piety","The duty and respect children owe their parents — and, by extension, their ancestors."],
+[1,"Scholar-officials","Educated men who passed Confucian civil service exams; scholars held high status in government."],
+[1,"Traditional social status","Determined by age, sex (gender) and occupation."],
+[1,"Daoism (Taoism)","Philosophy founded by Laozi that stresses living simply and in harmony with nature."],
+[1,"Legalism","Philosophy (Han Feizi) that order comes from strict laws and harsh punishments."],
+[1,"Buddhism in China","Came from India — an example of cultural diffusion."],
+[1,"Cultural diffusion","The spread of ideas, beliefs or customs from one culture to another."],
+[1,"Ethnocentrism","Believing your own culture is superior to all others — how dynastic China viewed outsiders."],
+[1,"Foot binding","Tightly wrapping girls' feet to keep them tiny — seen as beautiful and needed to find a husband."],
+[2,"Mandate of Heaven","Belief that heaven gives a ruler the right to rule; people owe loyalty in return for good government."],
+[2,"Dynastic cycle","The pattern of dynasties rising, weakening, losing the Mandate of Heaven and being replaced."],
+[2,"Shang","The first official dynasty of China."],
+[2,"Qin / Shi Huangdi","First emperor; united China by enforcing strict Legalist rule."],
+[2,"Kublai Khan","Mongol conqueror who ruled China (Yuan dynasty)."],
+[2,"Marco Polo","European explorer who wrote about Chinese and Mongol achievements under Kublai Khan."],
+[2,"Qing","China's last dynasty (1644–1912)."],
+[2,"Ci Xi","Empress Dowager of the Qing; after she died, dynastic rule quickly came to an end."],
+[2,"Kowtow","Kneeling and bowing to the floor before the emperor to show inferior status."],
+[3,"Opium War","1839–42 war with Britain over the opium trade; China lost and gave up Hong Kong."],
+[3,"Extraterritoriality","Westerners accused of crimes in China were tried in their own courts, not Chinese courts."],
+[3,"Spheres of influence","Areas of China that European powers divided up and controlled economically."],
+[3,"Boxer Rebellion","1900 uprising that tried to drive foreigners out of China."],
+[3,"Sun Yat-sen","Nationalist leader: end foreign domination, build representative government, improve livelihood — not communism."],
+[3,"Chiang Kai-shek","Nationalist leader who tried to wipe out all Communists."],
+[3,"Long March","1934–35 retreat of Communists (led by Mao) fleeing Chiang Kai-shek's attacks."],
+[4,"Mao Zedong","Communist leader who founded the People's Republic of China in 1949."],
+[4,"Why Communists won (1949)","They promised to improve conditions for the poor, winning peasant support."],
+[4,"Communist Party","The political party that rules China today."],
+[4,"Great Leap Forward","Mao's 1958 effort to make China a powerful industrial nation fast; it caused famine."],
+[4,"Cultural Revolution","Mao's 1966 campaign to renew revolutionary spirit among young Chinese (Red Guards)."],
+[4,"Little Red Book","Collection of Mao's quotations carried by Red Guards."],
+[4,"Deng Xiaoping","Took over leadership after Mao; opened China's economy."],
+[4,"Four Modernizations","Deng's plan to modernize agriculture, industry, science & technology, and defense."],
+[4,"Capitalism","Economic system Chinese Communists called corrupt and dangerous."],
+[4,"One Child Policy","Limit on family size to slow population growth; relaxed to two (2016) and three (2021) children."],
+[4,"Women after 1949","Considered equal to men under the law."]
+].map(([u,t,d])=>({u,t,d}));
+
+const Q=[
+[0,"Wind-blown yellow soil that blankets the North China Plain is called…",["loess","ideographs","monsoon"],0,"Loess is fine soil carried by wind — it gives the Yellow River its color."],
+[0,"Why do most people in China live in the eastern part of the country?",["It is mostly desert","It is the best land for farming","Only minorities may live in the west"],1,"Eastern plains and river valleys have fertile soil and water."],
+[0,"The Gobi Desert is located in…",["Tibet","Mongolia","Hong Kong"],1,"Mongolia lies north of China."],
+[0,"Which mountains form a natural wall along Tibet?",["Himalayas","Alps","Rocky Mountains"],0,"The Himalayas are the world's tallest mountains."],
+[0,"What is China's official language?",["Cantonese","Tibetan","Mandarin"],2,"Mandarin is official; Cantonese is a regional language."],
+[0,"Chinese characters that stand for ideas like “peace” are called…",["ideographs","an alphabet","hieroglyphs"],0,"Ideographs represent ideas, not sounds."],
+[0,"North China + South China together make up China's…",["Heartland","Outlying regions","Spheres of influence"],0,"The Heartland is the eastern core where most people live."],
+[1,"Under the Mandate of Heaven, people gave loyalty to the ruler in exchange for…",["good government","free land","the right to vote"],0,"If the ruler failed to govern well, he could lose the Mandate."],
+[1,"“Filial piety” means…",["respect and duty owed to parents","loyalty to the army","love of nature"],0,"It also ties to honoring ancestors."],
+[1,"Confucius's teachings were mainly about…",["peace in the afterlife","order in society through relationships","defending against invaders"],1,"The Five Relationships keep society orderly."],
+[1,"Unlike Confucianism, Daoism focuses on…",["strict laws","living in harmony with nature","civil service exams"],1,"Daoists follow the Dao — the natural way."],
+[1,"Buddhism spreading from India to China is an example of…",["cultural diffusion","ethnocentrism","isolation"],0,"Ideas moving between cultures = diffusion."],
+[1,"What goal do Confucianism, Daoism and Buddhism share?",["peace and harmony","democracy","individual wealth"],0,"All three seek a peaceful, harmonious life."],
+[1,"Because of Confucius, which group had high status in government?",["soldiers","merchants","scholars"],2,"Officials were chosen by exams on Confucian learning."],
+[1,"In traditional China, a person's status was set by…",["age, sex and occupation","wealth alone","how far they traveled"],0,"Older, male and scholarly ranked highest."],
+[1,"Chinese dynasties saw other cultures as inferior. This is…",["imperialism","ethnocentrism","cultural diffusion"],1,"Ethno-centrism: one's own group at the center."],
+[1,"Why were girls' feet bound?",["to be considered beautiful and marry","as punishment","to help them work"],0,"Tiny feet were a beauty and status symbol."],
+[2,"Which was China's first official dynasty?",["Qing","Shang","Qin"],1,"Shang came first. Qing was the last."],
+[2,"How did Shi Huangdi unite China?",["through strict Legalist rule","by holding elections","by spreading Buddhism"],0,"Legalism used harsh laws and punishments."],
+[2,"Empress Ci Xi led which dynasty?",["Shang","Qin","Qing"],2,"Qing = last dynasty."],
+[2,"Which explorer wrote about China under Kublai Khan?",["Christopher Columbus","Marco Polo","Ferdinand Magellan"],1,"His writings amazed Europeans."],
+[2,"The dynastic cycle chart best explains…",["the rise and fall of ruling families","the spread of Buddhism","China's isolation"],0,"Dynasties rise, weaken and fall in a cycle."],
+[2,"According to the dynastic cycle, a NEW dynasty usually…",["raises taxes for luxuries","redistributes land and builds canals","lets the walls decay"],1,"New dynasties actively help the people."],
+[2,"Which is a sign a dynasty is losing the Mandate of Heaven?",["floods, famine and rebellions","a good harvest","new roads"],0,"Disasters were seen as heaven's disapproval."],
+[3,"Bowing to the floor before the emperor was called…",["kowtow","filial piety","extraterritoriality"],0,"Foreigners were expected to kowtow too."],
+[3,"Westerners accused of crimes in China were tried in their own courts. This was…",["spheres of influence","extraterritoriality","the Open Door"],1,"Extra-territorial: outside Chinese law."],
+[3,"European powers dividing China into zones of economic control created…",["communes","spheres of influence","provinces"],1,"Each power dominated trade in its sphere."],
+[3,"The Opium War and the Boxer Rebellion both tried to rid China of…",["communist influence","Mongol control","foreign domination"],2,"Both pushed back against outsiders."],
+[3,"Which was NOT a goal of Sun Yat-sen?",["ending foreign domination","adopting communism","representative government"],1,"Sun was a Nationalist, not a Communist."],
+[3,"What caused the Long March?",["Chiang Kai-shek attacking the Communists","the start of WWII","settling the interior"],0,"The Communists retreated about 6,000 miles."],
+[4,"The Communists won in 1949 mainly because they…",["promised a better life for the poor","rejected Marxism","had European help"],0,"Peasants made up most of China."],
+[4,"The Great Leap Forward was Mao's attempt to…",["make China an industrial power quickly","limit population","welcome Western business"],0,"It failed and caused famine."],
+[4,"Mao launched the Cultural Revolution to…",["preserve old traditions","renew revolutionary spirit among youth","weaken communes"],1,"Red Guards attacked “old” ideas."],
+[4,"“Long March,” “Little Red Book” and “Great Leap Forward” are all linked to…",["Deng Xiaoping","Sun Yat-sen","Mao Zedong"],2,"All three belong to Mao's era."],
+[4,"The Four Modernizations were the policy of…",["Deng Xiaoping","Mao Zedong","Chiang Kai-shek"],0,"Deng led after Mao."],
+[4,"Which party rules China today?",["Nationalist","Communist","Democratic"],1,"The Chinese Communist Party."],
+[4,"The One Child Policy was meant to…",["slow population growth","increase the army","reward farmers"],0,"It was later relaxed."],
+[4,"After 1949, Chinese women…",["were equal under the law","lost the right to work","could not attend school"],0,"Communist law declared equality."],
+[4,"Chinese Communists viewed capitalism as…",["the key to equality","corrupt and dangerous","a Confucian value"],1,"They opposed private profit."]
+].map(([u,q,o,a,w])=>({u,q,o,a,w}));
+
+const J=[["Land & People",[["Capital of China","Beijing"],["Fine yellow soil blown across the North China Plain","Loess"],["Mountains forming a natural wall along Tibet","The Himalayas"],["Reason most Chinese live in the east","It's the best land for farming"],["Britain controlled this city until 1997","Hong Kong"]]],
+["Big Ideas",[["Duty and respect children owe their parents","Filial piety"],["Philosophy of living in harmony with nature","Daoism (Taoism)"],["Thinker who taught order through proper relationships","Confucius"],["Buddhism moving from India to China is an example of this","Cultural diffusion"],["Believing your culture is better than all others","Ethnocentrism"]]],
+["Dynasties",[["China's first official dynasty","Shang"],["Rulers keep power only if they govern well — this belief","Mandate of Heaven"],["First emperor; united China with Legalism","Shi Huangdi (Qin)"],["Mongol conqueror who ruled China","Kublai Khan"],["China's last dynasty, led by Ci Xi","Qing"]]],
+["Foreigners & Revolution",[["Bowing to the floor before the emperor","Kowtow"],["Foreigners tried in their own courts, not China's","Extraterritoriality"],["1900 uprising to drive out foreigners","Boxer Rebellion"],["Nationalist whose attacks caused the Long March","Chiang Kai-shek"],["Name 2 goals of Sun Yat-sen (and one thing he did NOT want)","End foreign control, representative government — NOT communism"]]],
+["Modern China",[["Party that rules China today","Communist Party"],["Mao's 1958 plan to industrialize fast","Great Leap Forward"],["Leader after Mao; Four Modernizations","Deng Xiaoping"],["Why Mao started the Cultural Revolution","To renew revolutionary spirit in young people"],["Policy to slow population growth, later relaxed","One Child Policy"]]]];
+
+const C=[["n","Restores peace"],["n","Redistributes land to peasants"],["n","Appoints loyal officials"],["n","Repairs defensive walls"],["n","Builds roads, canals and irrigation"],["a","Ignores corrupt officials"],["a","Loses control of provinces"],["a","Heavy taxes to pay for luxuries"],["a","Lets defensive walls decay"],["p","Peasant rebellions and riots"],["p","Floods, famine, earthquakes"],["p","Armed bandits in the provinces"],["p","Invasions"]];
+const BIN={n:"New dynasty",a:"Aging dynasty",p:"Problems"};
+
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const uopts='<option value="-1">All units</option>'+UNITS.map((u,i)=>`<option value="${i}">${u}</option>`).join('');
+["qunit","funit","munit"].forEach(id=>$(id).innerHTML=uopts);
+
+/* routing */
+const views=["jeopardy","quiz","cards","match","cycle","guide"];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"jeopardy";
+views.forEach(x=>$("s-"+x).classList.toggle("on",x===v));
+document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
+addEventListener("hashchange",route);
+
+/* Jeopardy */
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const LS="china-jeopardy-v2";
+let st={names:[],scores:[],done:[]},hist=[],cur=null;
+try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.scores)&&Array.isArray(s.names)&&Array.isArray(s.done))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(st));if(hist.length>100)hist.shift()};
+function setTeams(n){while(st.scores.length<n){st.scores.push(0);st.names.push("Team "+st.scores.length)}st.scores.length=n;st.names.length=n}
+if(!st.scores.length)setTeams(3);
+$("nt").value=String(st.scores.length);
+function jdraw(){
+$("board").innerHTML=J.map(c=>`<div class="cat">${c[0]}</div>`).join('')+[0,1,2,3,4].map(r=>J.map((c,ci)=>{const k=ci+"-"+r,d=st.done.includes(k);return `<button class="tile${d?" done":""}" data-k="${k}" ${d?"disabled":""} aria-label="${c[0]} for ${(r+1)*100}">$${(r+1)*100}</button>`}).join('')).join('');
+$("teams").innerHTML=st.scores.map((s,i)=>`<div class="team"><input class="tn" data-i="${i}" value="${esc(st.names[i])}" aria-label="Name of team ${i+1}" maxlength="24"><span class="sc${s<0?" neg":""}">${s}</span><div class="adj"><button data-i="${i}" data-d="-100" aria-label="Take 100 from ${esc(st.names[i])}">−100</button><button data-i="${i}" data-d="100" aria-label="Give 100 to ${esc(st.names[i])}">+100</button></div></div>`).join('');
+$("jundo").disabled=!hist.length;save()}
+$("teams").addEventListener("change",e=>{const t=e.target.closest(".tn");if(!t)return;snap();st.names[+t.dataset.i]=t.value.trim()||"Team "+(+t.dataset.i+1);jdraw()});
+$("teams").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("tn"))e.target.blur()});
+$("teams").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;snap();st.scores[+b.dataset.i]+=+b.dataset.d;jdraw()});
+$("nt").onchange=()=>{snap();setTeams(+$("nt").value);jdraw()};
+$("jundo").onclick=()=>{if(!hist.length)return;st=JSON.parse(hist.pop());$("nt").value=String(st.scores.length);jdraw()};
+let armT=null;
+$("jreset").onclick=()=>{const b=$("jreset");
+if(b.dataset.arm){clearTimeout(armT);delete b.dataset.arm;b.textContent="New game";snap();st.scores=st.scores.map(()=>0);st.done=[];jdraw()}
+else{b.dataset.arm="1";b.textContent="Click again to reset";armT=setTimeout(()=>{delete b.dataset.arm;b.textContent="New game"},3000)}};
+function dteams(){$("dback").style.display=cur.wrong.length?"none":"";$("dteams").innerHTML=st.names.map((n,i)=>`<div class="dt"><span class="dn">${esc(n)}</span><span class="ds">${st.scores[i]}</span>${cur.wrong.includes(i)?`<span class="dw">✗ −${cur.v}</span>`:`<button data-ok="${i}">✓ Correct</button><button data-no="${i}">✗ Wrong</button>`}</div>`).join('')}
+function dclose(markDone){if(!cur)return;if(markDone&&!st.done.includes(cur.k))st.done.push(cur.k);cur=null;$("dlg").classList.remove("on");jdraw()}
+$("board").onclick=e=>{const b=e.target.closest(".tile");if(!b||b.disabled)return;const[ci,r]=b.dataset.k.split("-").map(Number);
+cur={k:b.dataset.k,v:(r+1)*100,ci,r,wrong:[],rev:false,snapped:false};
+$("dcat").textContent=J[ci][0]+" · $"+cur.v;$("dclue").textContent=J[ci][1][r][0];$("dans").textContent="";
+$("dshow").style.visibility="visible";dteams();$("dlg").classList.add("on");$("dshow").focus()};
+$("dlg").addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!cur)return;
+if(t.id==="dshow"){cur.rev=true;$("dans").textContent=J[cur.ci][1][cur.r][1];t.style.visibility="hidden"}
+else if(t.dataset.ok!==undefined){const i=+t.dataset.ok;snap();st.scores[i]+=cur.v;if(!cur.rev)$("dans").textContent=J[cur.ci][1][cur.r][1];dclose(true)}
+else if(t.dataset.no!==undefined){const i=+t.dataset.no;if(cur.wrong.includes(i))return;snap();st.scores[i]-=cur.v;cur.wrong.push(i);save();dteams();jdraw()}
+else if(t.id==="dnone"){snap();dclose(true)}
+else if(t.id==="dback"){if(cur.wrong.length){snap();dclose(true)}else dclose(false)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){if(cur.rev||cur.wrong.length){snap();dclose(true)}else dclose(false)}});
+
+/* Quiz */
+let qs=[],qi=0,qscore=0,missed=[];
+function qstart(){const u=+$("qunit").value;qs=shuf(Q.filter(q=>u<0||q.u===u));qi=0;qscore=0;missed=[];qdraw()}
+function qdraw(){const box=$("qbox");
+if(qi>=qs.length){const pct=Math.round(qscore/qs.length*100);
+box.innerHTML=`<div class="q"><div class="big">${qscore} / ${qs.length}</div><h3>${pct>=90?"Test-ready!":pct>=70?"Almost there — review the ones you missed.":"Keep practicing — try the flashcards, then retake."}</h3>${missed.length?"<p><b>Review these:</b></p>"+missed.map(m=>`<div class="why"><b>${m.q}</b><br>Answer: ${m.o[m.a]} — ${m.w}</div>`).join(''):""}<div class="ctr"><button class="pri" id="qagain">Try again</button></div></div>`;
+$("qagain").onclick=qstart;return}
+const q=qs[qi],ord=shuf([0,1,2]);
+box.innerHTML=`<div class="q"><div class="muted">Question ${qi+1} of ${qs.length} · Score ${qscore} · ${UNITS[q.u]}</div><div class="prog"><i style="width:${qi/qs.length*100}%"></i></div><h3>${q.q}</h3>${ord.map(i=>`<button class="opt" data-i="${i}">${q.o[i]}</button>`).join('')}<div id="qfb"></div></div>`;
+box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(box.querySelector(".right"))return;const i=+b.dataset.i,ok=i===q.a;if(ok)qscore++;else missed.push(q);
+box.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.i===q.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+$("qfb").innerHTML=`<div class="why"><b>${ok?"Correct!":"Not quite."}</b> ${q.w}</div><div class="ctr"><button class="pri" id="qnext">${qi+1<qs.length?"Next question →":"See score"}</button></div>`;
+$("qnext").onclick=()=>{qi++;qdraw()};$("qnext").focus()})}
+$("qstart").onclick=qstart;$("qunit").onchange=qstart;
+
+/* Flashcards */
+let deck=[],fi=0,known=0;
+function fload(shuffle){const u=+$("funit").value;deck=T.filter(t=>u<0||t.u===u);if(shuffle)deck=shuf(deck);fi=0;known=0;fdraw()}
+function fdraw(){$("fc").classList.remove("flip");
+if(fi>=deck.length){$("ff").innerHTML=`All done!<small>You knew ${known} cards. Pick a unit or shuffle to go again.</small>`;$("fb").textContent="";$("fcount").textContent="Deck complete";$("fbar").style.width="100%";return}
+const c=deck[fi],tf=$("fside").value==="t";
+$("ff").innerHTML=(tf?c.t:c.d)+`<small>${UNITS[c.u]} · tap to flip</small>`;$("fb").textContent=tf?c.d:c.t;
+$("fcount").textContent=`Card ${fi+1} of ${deck.length} · ${known} known`;$("fbar").style.width=(fi/deck.length*100)+"%"}
+const flip=()=>$("fc").classList.toggle("flip");
+$("fc").onclick=flip;$("fflip").onclick=flip;
+$("fgot").onclick=()=>{if(fi<deck.length){known++;fi++;fdraw()}};
+$("fagain").onclick=()=>{if(fi<deck.length){deck.push(deck[fi]);fi++;fdraw()}};
+$("fprev").onclick=()=>{if(fi>0){fi--;fdraw()}};
+$("fshuf").onclick=()=>fload(true);$("funit").onchange=()=>fload(false);$("fside").onchange=fdraw;
+addEventListener("keydown",e=>{if(!$("s-cards").classList.contains("on")||e.target.tagName==="SELECT")return;
+if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")$("fgot").click();else if(e.key==="ArrowLeft")$("fprev").click()});
+
+/* Match */
+let msel=null,mleft=0,mt0=0,mmiss=0,mtimer=null;
+function mnew(){const u=+$("munit").value;const set=shuf(T.filter(t=>u<0||t.u===u)).slice(0,6);mleft=set.length;mmiss=0;msel=null;mt0=Date.now();
+const L=shuf(set),R=shuf(set);
+$("mgrid").innerHTML=`<div>${L.map(t=>`<button class="term" data-k="${t.t}">${t.t}</button>`).join('')}</div><div>${R.map(t=>`<button class="def" data-k="${t.t}">${t.d}</button>`).join('')}</div>`;
+clearInterval(mtimer);mtimer=setInterval(mstat,500);mstat()}
+function mstat(){$("mstat").textContent=`${Math.round((Date.now()-mt0)/1000)}s · ${mmiss} misses · ${mleft} left`}
+$("mgrid").onclick=e=>{const b=e.target.closest("button");if(!b||b.classList.contains("gone"))return;
+if(b.classList.contains("term")){$("mgrid").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");msel=b;return}
+if(!msel)return;
+if(b.dataset.k===msel.dataset.k){b.classList.add("gone");msel.classList.add("gone");msel=null;mleft--;
+if(!mleft){clearInterval(mtimer);mstat();$("mstat").textContent+=" · Board cleared!"}}
+else{mmiss++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),450)}mleft&&mstat()};
+$("mnew").onclick=mnew;$("munit").onchange=mnew;
+
+/* Cycle */
+let csel=null,placed={};
+function cdraw(){const left=C.filter(c=>!placed[c[1]]);
+$("pool").innerHTML=left.length?left.map(c=>`<button data-k="${c[1]}" class="${csel===c[1]?"sel":""}">${c[1]}</button>`).join(''):'<span class="muted">All sorted! Check your marks below.</span>';
+$("bins").innerHTML=Object.keys(BIN).map(k=>`<button class="bin ${k}" data-b="${k}"><h3>${BIN[k]}</h3>${C.filter(c=>placed[c[1]]===k).map(c=>`<p class="${c[0]===k?"ok":"no"}">${c[1]}</p>`).join('')}</button>`).join('');
+const n=Object.keys(placed).length,ok=C.filter(c=>placed[c[1]]===c[0]).length;$("cstat").textContent=`${ok} correct of ${n} placed`}
+$("pool").onclick=e=>{const b=e.target.closest("button");if(b){csel=b.dataset.k;cdraw()}};
+$("bins").onclick=e=>{const b=e.target.closest(".bin");if(b&&csel){placed[csel]=b.dataset.b;csel=null;cdraw()}};
+$("creset").onclick=()=>{placed={};csel=null;cdraw()};
+
+/* Guide */
+$("units").innerHTML=UNITS.map((u,i)=>`<div class="unit"><h3>${u}</h3><dl>${T.filter(t=>t.u===i).map(t=>`<dt>${t.t}</dt><dd>${t.d}</dd>`).join('')}</dl></div>`).join('');
+
+route();jdraw();qstart();fload(false);mnew();cdraw();
+}
+</script></body></html>
